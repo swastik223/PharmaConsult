@@ -43,8 +43,21 @@ export default function LoginPage() {
               <Input id="password" type="password" defaultValue="password" required />
             </div>
             <Button asChild className="w-full">
-              <Link href="/dashboard">Login</Link>
+              <Link href="/dashboard">Login as Patient</Link>
             </Button>
+             <Button asChild className="w-full" variant="secondary">
+              <Link href="/admin">Login as Admin</Link>
+            </Button>
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">
+                  Or continue with
+                </span>
+              </div>
+            </div>
             <Button variant="outline" className="w-full">
               Login with Google
             </Button>

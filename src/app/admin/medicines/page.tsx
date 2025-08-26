@@ -1,0 +1,91 @@
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { MoreHorizontal, PlusCircle, Search } from "lucide-react";
+
+const medicines = [
+  { name: "Paracetamol 500mg", category: "Painkiller", price: "₹25.00", stock: "in-stock", stockCount: 500 },
+  { name: "Amoxicillin 250mg", category: "Antibiotic", price: "₹80.50", stock: "in-stock", stockCount: 250 },
+  { name: "Cetirizine 10mg", category: "Antihistamine", price: "₹45.00", stock: "low-stock", stockCount: 50 },
+  { name: "Metformin 500mg", category: "Diabetes", price: "₹95.75", stock: "in-stock", stockCount: 300 },
+  { name: "Ibuprofen 200mg", category: "Painkiller", price: "₹35.00", stock: "out-of-stock", stockCount: 0 },
+];
+
+export default function AdminMedicinesPage() {
+  return (
+    <Card>
+      <CardHeader className="flex flex-row items-center justify-between">
+        <div>
+            <CardTitle className="font-headline">Manage Medicines</CardTitle>
+            <CardDescription>Add, edit, and manage medicine inventory.</CardDescription>
+        </div>
+        <Button>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Add New Medicine
+        </Button>
+      </CardHeader>
+      <CardContent>
+        <div className="relative mb-4">
+            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Input placeholder="Search medicines by name or category..." className="pl-8" />
+        </div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Name</TableHead>
+              <TableHead>Category</TableHead>
+              <TableHead>Price</TableHead>
+              <TableHead>Stock Count</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {medicines.map((med) => (
+              <TableRow key={med.name}>
+                <TableCell className="font-medium">{med.name}</TableCell>
+                <TableCell>{med.category}</TableCell>
+                <TableCell>{med.price}</TableCell>
+                <TableCell>{med.stockCount}</TableCell>
+                <TableCell>
+                  <Badge
+                    variant={
+                      med.stock === "in-stock" ? "default"
+                      : med.stock === "low-stock" ? "secondary"
+                      : "destructive"
+                    }
+                    className={
+                        med.stock === "in-stock" ? 'bg-green-500/20 text-green-700 dark:text-green-400'
+                        : med.stock === 'low-stock' ? 'bg-yellow-500/20 text-yellow-700 dark:text-yellow-400'
+                        : 'bg-red-500/20 text-red-700 dark:text-red-400'
+                    }
+                  >
+                    {med.stock.replace("-", " ")}
+                  </Badge>
+                </TableCell>
+                <TableCell>
+                    <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" className="h-8 w-8 p-0">
+                        <span className="sr-only">Open menu</span>
+                        <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                        <DropdownMenuItem>Edit</DropdownMenuItem>
+                        <DropdownMenuItem>Update Stock</DropdownMenuItem>
+                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                    </DropdownMenuContent>
+                    </DropdownMenu>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </CardContent>
+    </Card>
+  );
+}
