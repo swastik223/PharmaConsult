@@ -42,8 +42,8 @@ export default function LoginPage() {
               </div>
               <Input id="password" type="password" defaultValue="password" required />
             </div>
-            <Button type="submit" className="w-full">
-              Login
+            <Button asChild className="w-full">
+              <Link href="/dashboard">Login</Link>
             </Button>
             <Button variant="outline" className="w-full">
               Login with Google
