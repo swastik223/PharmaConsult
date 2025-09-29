@@ -5,6 +5,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { MoreHorizontal, PlusCircle, Video } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import BookConsultationForm from "@/components/book-consultation-form";
 
 const consultations = [
   { id: 1, doctor: "Dr. Emily Carter", specialization: "Cardiologist", date: "2024-08-15", time: "10:00 AM", status: "upcoming" },
@@ -21,10 +23,23 @@ export default function ConsultationsPage() {
           <CardTitle className="font-headline">My Consultations</CardTitle>
           <CardDescription>View your appointment history and upcoming sessions.</CardDescription>
         </div>
-        <Button className="w-full md:w-auto">
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Book New Consultation
-        </Button>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button className="w-full md:w-auto">
+              <PlusCircle className="mr-2 h-4 w-4" />
+              Book New Consultation
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle>Book a Consultation</DialogTitle>
+              <DialogDescription>
+                Fill out the form below to schedule a new appointment.
+              </DialogDescription>
+            </DialogHeader>
+            <BookConsultationForm />
+          </DialogContent>
+        </Dialog>
       </CardHeader>
       <CardContent>
         <ScrollArea className="w-full whitespace-nowrap">
