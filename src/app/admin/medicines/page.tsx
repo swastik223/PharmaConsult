@@ -7,11 +7,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { MoreHorizontal, PlusCircle, Search } from "lucide-react";
 
 const medicines = [
-  { name: "Paracetamol 500mg", category: "Painkiller", price: "₹25.00", stock: "in-stock", stockCount: 500 },
-  { name: "Amoxicillin 250mg", category: "Antibiotic", price: "₹80.50", stock: "in-stock", stockCount: 250 },
-  { name: "Cetirizine 10mg", category: "Antihistamine", price: "₹45.00", stock: "low-stock", stockCount: 50 },
-  { name: "Metformin 500mg", category: "Diabetes", price: "₹95.75", stock: "in-stock", stockCount: 300 },
-  { name: "Ibuprofen 200mg", category: "Painkiller", price: "₹35.00", stock: "out-of-stock", stockCount: 0 },
+  { name: "Paracetamol 500mg", category: "Painkiller", price: "₹25.00", stock: "in-stock", stockCount: 500, dosage: "1-2 tablets every 4-6 hours", description: "For fever and mild to moderate pain.", sideEffects: "Nausea, allergic reactions", createdAt: "2023-01-15T09:00:00.000Z" },
+  { name: "Amoxicillin 250mg", category: "Antibiotic", price: "₹80.50", stock: "in-stock", stockCount: 250, dosage: "One capsule every 8 hours", description: "Bacterial infection treatment.", sideEffects: "Diarrhea, rash", createdAt: "2023-02-20T11:30:00.000Z" },
+  { name: "Cetirizine 10mg", category: "Antihistamine", price: "₹45.00", stock: "low-stock", stockCount: 50, dosage: "One tablet daily", description: "For allergy symptoms.", sideEffects: "Drowsiness, dry mouth", createdAt: "2023-03-10T14:00:00.000Z" },
+  { name: "Metformin 500mg", category: "Diabetes", price: "₹95.75", stock: "in-stock", stockCount: 300, dosage: "One tablet twice daily with meals", description: "Controls blood sugar levels.", sideEffects: "Nausea, stomach upset", createdAt: "2023-04-05T18:45:00.000Z" },
+  { name: "Ibuprofen 200mg", category: "Painkiller", price: "₹35.00", stock: "out-of-stock", stockCount: 0, dosage: "1-2 tablets every 4-6 hours as needed", description: "Reduces inflammation and pain.", sideEffects: "Heartburn, dizziness", createdAt: "2023-05-25T08:20:00.000Z" },
+  { name: "Aspirin 81mg", category: "Cardiovascular", dosage: "One tablet daily", description: "Helps prevent blood clots.", sideEffects: "Upset stomach, heartburn", price: "₹55.00", stock: "in-stock", stockCount: 400, createdAt: "2024-07-29T10:00:00.000Z" },
 ];
 
 export default function AdminMedicinesPage() {
