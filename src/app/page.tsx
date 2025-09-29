@@ -36,11 +36,11 @@ export default function Home() {
                 </div>
               </div>
               <Image
-                src="https://picsum.photos/600/400"
+                src="https://picsum.photos/seed/pharmacy/600/400"
                 width="600"
                 height="400"
                 alt="Hero"
-                data-ai-hint="doctor smiling"
+                data-ai-hint="pharmacy interior"
                 className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
               />
             </div>
