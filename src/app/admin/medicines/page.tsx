@@ -5,6 +5,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { MoreHorizontal, PlusCircle, Search } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import AddMedicineForm from "@/components/add-medicine-form";
 
 const medicines = [
   { name: "Paracetamol 500mg", category: "Painkiller", price: "₹25.00", stock: "in-stock", stockCount: 500, dosage: "1-2 tablets every 4-6 hours", description: "For fever and mild to moderate pain.", sideEffects: "Nausea, allergic reactions", createdAt: "2023-01-15T09:00:00.000Z" },
@@ -23,10 +25,23 @@ export default function AdminMedicinesPage() {
             <CardTitle className="font-headline">Manage Medicines</CardTitle>
             <CardDescription>Add, edit, and manage medicine inventory.</CardDescription>
         </div>
-        <Button>
-            <PlusCircle className="mr-2 h-4 w-4" />
-            Add New Medicine
-        </Button>
+        <Dialog>
+            <DialogTrigger asChild>
+                <Button>
+                    <PlusCircle className="mr-2 h-4 w-4" />
+                    Add New Medicine
+                </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[625px]">
+                <DialogHeader>
+                    <DialogTitle>Add New Medicine</DialogTitle>
+                    <DialogDescription>
+                        Fill out the form below to add a new medicine to the inventory.
+                    </DialogDescription>
+                </DialogHeader>
+                <AddMedicineForm />
+            </DialogContent>
+        </Dialog>
       </CardHeader>
       <CardContent>
         <div className="relative mb-4">
