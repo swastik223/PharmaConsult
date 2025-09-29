@@ -5,6 +5,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { MoreHorizontal, PlusCircle, Search } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import AddUserForm from "@/components/add-user-form";
 
 const users = [
   { id: 1, name: "John Doe", email: "john.doe@example.com", role: "patient", status: "active", lastLogin: "2024-07-28" },
@@ -22,10 +24,23 @@ export default function AdminUsersPage() {
                 <CardTitle className="font-headline">Manage Users</CardTitle>
                 <CardDescription>View, edit, and manage user accounts.</CardDescription>
             </div>
-            <Button>
-                <PlusCircle className="mr-2 h-4 w-4" />
-                Add New User
-            </Button>
+            <Dialog>
+                <DialogTrigger asChild>
+                    <Button>
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Add New User
+                    </Button>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-[425px]">
+                    <DialogHeader>
+                        <DialogTitle>Add New User</DialogTitle>
+                        <DialogDescription>
+                            Fill out the form below to add a new user.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <AddUserForm />
+                </DialogContent>
+            </Dialog>
         </CardHeader>
         <CardContent>
             <div className="relative mb-4">
