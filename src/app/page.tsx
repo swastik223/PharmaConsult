@@ -12,17 +12,17 @@ export default function Home() {
       <main className="flex-1">
         <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-background">
           <div className="container px-4 md:px-6">
-            <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
-              <div className="flex flex-col justify-center space-y-4">
+            <div className="grid gap-6 lg:grid-cols-1">
+              <div className="flex flex-col justify-center space-y-4 text-center">
                 <div className="space-y-2">
                   <h1 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
                     Your Personal Pharmacy, One Click Away
                   </h1>
-                  <p className="max-w-[600px] text-muted-foreground md:text-xl">
+                  <p className="max-w-[600px] mx-auto text-muted-foreground md:text-xl">
                     PharmaConsult offers seamless access to certified pharmacists and a wide range of medicines, right from the comfort of your home.
                   </p>
                 </div>
-                <div className="flex flex-col gap-2 min-[400px]:flex-row">
+                <div className="flex flex-col gap-2 min-[400px]:flex-row justify-center">
                   <Button asChild size="lg" className="bg-accent text-white hover:bg-accent/90">
                     <Link href="/signup">
                       Get Started
@@ -35,14 +35,6 @@ export default function Home() {
                   </Button>
                 </div>
               </div>
-              <Image
-                src="https://picsum.photos/seed/medicines/600/400"
-                width="600"
-                height="400"
-                alt="Hero"
-                data-ai-hint="medicines pills"
-                className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
-              />
             </div>
           </div>
         </section>
