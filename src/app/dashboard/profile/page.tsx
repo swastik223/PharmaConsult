@@ -4,6 +4,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { File, Upload } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import UploadPrescriptionForm from "@/components/upload-prescription-form";
+
 
 export default function ProfilePage() {
   return (
@@ -66,10 +69,23 @@ export default function ProfilePage() {
             </div>
         </CardContent>
         <CardContent>
-            <Button variant="default">
-                <Upload className="mr-2 h-4 w-4" />
-                Upload New Prescription
-            </Button>
+            <Dialog>
+                <DialogTrigger asChild>
+                    <Button variant="default">
+                        <Upload className="mr-2 h-4 w-4" />
+                        Upload New Prescription
+                    </Button>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-[425px]">
+                    <DialogHeader>
+                        <DialogTitle>Upload Prescription</DialogTitle>
+                        <DialogDescription>
+                            Select a file from your device to upload.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <UploadPrescriptionForm />
+                </DialogContent>
+            </Dialog>
         </CardContent>
       </Card>
     </div>
