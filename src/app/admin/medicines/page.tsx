@@ -8,6 +8,7 @@ import { MoreHorizontal, PlusCircle, Search } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import AddMedicineForm from "@/components/add-medicine-form";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import Link from "next/link";
 
 const medicines = [
   { name: "Paracetamol 500mg", category: "Painkiller", price: "₹25.00", stock: "in-stock", stockCount: 500, dosage: "1-2 tablets every 4-6 hours", description: "For fever and mild to moderate pain.", sideEffects: "Nausea, allergic reactions", createdAt: "2023-01-15T09:00:00.000Z" },
@@ -93,7 +94,9 @@ export default function AdminMedicinesPage() {
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                            <DropdownMenuItem>Edit</DropdownMenuItem>
+                            <DropdownMenuItem asChild>
+                                <Link href={`/admin/medicines/edit/${encodeURIComponent(med.name)}`}>Edit</Link>
+                            </DropdownMenuItem>
                             <DropdownMenuItem>Update Stock</DropdownMenuItem>
                             <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
                         </DropdownMenuContent>
