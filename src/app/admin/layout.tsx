@@ -51,7 +51,7 @@ export default function AdminLayout({
       <Sidebar>
         <SidebarContent>
           <SidebarHeader>
-            <Link href="/admin" className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2">
               <Shield className="w-6 h-6 text-primary" />
               <span className="font-headline font-semibold text-lg text-primary-foreground">
                 Admin Panel
