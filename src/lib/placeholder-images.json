@@ -3,36 +3,36 @@
     "src": "https://picsum.photos/seed/eq1/600/400",
     "width": 600,
     "height": 400,
-    "data-ai-hint": "digital thermometer"
+    "data-ai-hint": "medical thermometer"
   },
   "equipment2": {
     "src": "https://picsum.photos/seed/eq2/600/400",
     "width": 600,
     "height": 400,
-    "data-ai-hint": "blood pressure monitor"
+    "data-ai-hint": "pressure monitor"
   },
   "equipment3": {
     "src": "https://picsum.photos/seed/eq3/600/400",
     "width": 600,
     "height": 400,
-    "data-ai-hint": "glucometer"
+    "data-ai-hint": "blood glucometer"
   },
   "equipment4": {
     "src": "https://picsum.photos/seed/eq4/600/400",
     "width": 600,
     "height": 400,
-    "data-ai-hint": "nebulizer"
+    "data-ai-hint": "medical nebulizer"
   },
   "equipment5": {
     "src": "https://picsum.photos/seed/eq5/600/400",
     "width": 600,
     "height": 400,
-    "data-ai-hint": "wheelchair"
+    "data-ai-hint": "medical wheelchair"
   },
   "equipment6": {
     "src": "https://picsum.photos/seed/eq6/600/400",
     "width": 600,
     "height": 400,
-    "data-ai-hint": "stethoscope"
+    "data-ai-hint": "medical stethoscope"
   }
 }
