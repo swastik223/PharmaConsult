@@ -29,7 +29,7 @@ export default function Home() {
                     </Link>
                   </Button>
                   <Button asChild variant="outline" size="lg">
-                    <Link href="/dashboard/consultations">
+                    <Link href="/login">
                       Book a Consultation
                     </Link>
                   </Button>
