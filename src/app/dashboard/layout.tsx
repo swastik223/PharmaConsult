@@ -21,7 +21,6 @@ import {
   User,
   LogOut,
   ChevronDown,
-  Beaker,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
@@ -49,7 +48,6 @@ export default function DashboardLayout({
       label: 'Consultations',
       icon: MessageSquare,
     },
-    { href: '/dashboard/equipments', label: 'Equipments', icon: Beaker },
     { href: '/dashboard/profile', label: 'Profile', icon: User },
   ];
 
