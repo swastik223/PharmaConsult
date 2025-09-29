@@ -44,25 +44,25 @@ export default function ProfilePage() {
           <CardDescription>Manage your uploaded prescriptions.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-            <div className="border rounded-lg p-4 flex items-center justify-between">
+            <div className="border rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                    <File className="h-6 w-6 text-primary"/>
+                    <File className="h-6 w-6 text-primary flex-shrink-0"/>
                     <div>
                         <p className="font-medium">prescription_2024-07-21.pdf</p>
                         <p className="text-sm text-muted-foreground">Uploaded on Jul 21, 2024</p>
                     </div>
                 </div>
-                <Button variant="outline" size="sm">View</Button>
+                <Button variant="outline" size="sm" className="w-full sm:w-auto">View</Button>
             </div>
-             <div className="border rounded-lg p-4 flex items-center justify-between">
+             <div className="border rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                    <File className="h-6 w-6 text-primary"/>
+                    <File className="h-6 w-6 text-primary flex-shrink-0"/>
                     <div>
                         <p className="font-medium">dr_adams_visit.jpg</p>
                         <p className="text-sm text-muted-foreground">Uploaded on Jul 20, 2024</p>
                     </div>
                 </div>
-                <Button variant="outline" size="sm">View</Button>
+                <Button variant="outline" size="sm" className="w-full sm:w-auto">View</Button>
             </div>
         </CardContent>
         <CardContent>

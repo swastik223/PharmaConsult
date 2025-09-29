@@ -7,6 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { MoreHorizontal, PlusCircle, Search } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import AddUserForm from "@/components/add-user-form";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const users = [
   { id: 1, name: "John Doe", email: "john.doe@example.com", role: "patient", status: "active", lastLogin: "2024-07-28" },
@@ -19,14 +20,14 @@ const users = [
 export default function AdminUsersPage() {
   return (
     <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
                 <CardTitle className="font-headline">Manage Users</CardTitle>
                 <CardDescription>View, edit, and manage user accounts.</CardDescription>
             </div>
             <Dialog>
                 <DialogTrigger asChild>
-                    <Button>
+                    <Button className="w-full md:w-auto">
                         <PlusCircle className="mr-2 h-4 w-4" />
                         Add New User
                     </Button>
@@ -47,54 +48,56 @@ export default function AdminUsersPage() {
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input placeholder="Search users by name or email..." className="pl-8" />
             </div>
-            <Table>
-            <TableHeader>
-                <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Role</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Last Login</TableHead>
-                <TableHead>Actions</TableHead>
-                </TableRow>
-            </TableHeader>
-            <TableBody>
-                {users.map((user) => (
-                <TableRow key={user.id}>
-                    <TableCell className="font-medium">{user.name}</TableCell>
-                    <TableCell>{user.email}</TableCell>
-                    <TableCell>
-                        <Badge variant={user.role === 'admin' ? 'destructive' : 'secondary'}>
-                            {user.role}
-                        </Badge>
-                    </TableCell>
-                    <TableCell>
-                        <Badge
-                            className={user.status === 'active' ? 'bg-green-500/20 text-green-700' : 'bg-gray-500/20 text-gray-600'}
-                        >
-                            {user.status}
-                        </Badge>
-                    </TableCell>
-                    <TableCell>{user.lastLogin}</TableCell>
-                    <TableCell>
-                        <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" className="h-8 w-8 p-0">
-                            <span className="sr-only">Open menu</span>
-                            <MoreHorizontal className="h-4 w-4" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                            <DropdownMenuItem>Edit User</DropdownMenuItem>
-                            <DropdownMenuItem>Reset Password</DropdownMenuItem>
-                            <DropdownMenuItem className="text-destructive">Deactivate User</DropdownMenuItem>
-                        </DropdownMenuContent>
-                        </DropdownMenu>
-                    </TableCell>
-                </TableRow>
-                ))}
-            </TableBody>
-            </Table>
+            <ScrollArea className="w-full whitespace-nowrap">
+                <Table>
+                <TableHeader>
+                    <TableRow>
+                    <TableHead>Name</TableHead>
+                    <TableHead>Email</TableHead>
+                    <TableHead>Role</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Last Login</TableHead>
+                    <TableHead>Actions</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {users.map((user) => (
+                    <TableRow key={user.id}>
+                        <TableCell className="font-medium">{user.name}</TableCell>
+                        <TableCell>{user.email}</TableCell>
+                        <TableCell>
+                            <Badge variant={user.role === 'admin' ? 'destructive' : 'secondary'}>
+                                {user.role}
+                            </Badge>
+                        </TableCell>
+                        <TableCell>
+                            <Badge
+                                className={user.status === 'active' ? 'bg-green-500/20 text-green-700' : 'bg-gray-500/20 text-gray-600'}
+                            >
+                                {user.status}
+                            </Badge>
+                        </TableCell>
+                        <TableCell>{user.lastLogin}</TableCell>
+                        <TableCell>
+                            <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" className="h-8 w-8 p-0">
+                                <span className="sr-only">Open menu</span>
+                                <MoreHorizontal className="h-4 w-4" />
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                                <DropdownMenuItem>Edit User</DropdownMenuItem>
+                                <DropdownMenuItem>Reset Password</DropdownMenuItem>
+                                <DropdownMenuItem className="text-destructive">Deactivate User</DropdownMenuItem>
+                            </DropdownMenuContent>
+                            </DropdownMenu>
+                        </TableCell>
+                    </TableRow>
+                    ))}
+                </TableBody>
+                </Table>
+            </ScrollArea>
         </CardContent>
     </Card>
   );
