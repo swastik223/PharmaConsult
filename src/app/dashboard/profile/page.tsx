@@ -6,6 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { File, Upload } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import UploadPrescriptionForm from "@/components/upload-prescription-form";
+import Link from "next/link";
 
 
 export default function ProfilePage() {
@@ -55,7 +56,9 @@ export default function ProfilePage() {
                         <p className="text-sm text-muted-foreground">Uploaded on Jul 21, 2024</p>
                     </div>
                 </div>
-                <Button variant="outline" size="sm" className="w-full sm:w-auto">View</Button>
+                <Button asChild variant="outline" size="sm" className="w-full sm:w-auto">
+                  <Link href="/dashboard/prescriptions/view">View</Link>
+                </Button>
             </div>
              <div className="border rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
@@ -65,7 +68,9 @@ export default function ProfilePage() {
                         <p className="text-sm text-muted-foreground">Uploaded on Jul 20, 2024</p>
                     </div>
                 </div>
-                <Button variant="outline" size="sm" className="w-full sm:w-auto">View</Button>
+                <Button asChild variant="outline" size="sm" className="w-full sm:w-auto">
+                  <Link href="/dashboard/prescriptions/view">View</Link>
+                </Button>
             </div>
         </CardContent>
         <CardContent>
